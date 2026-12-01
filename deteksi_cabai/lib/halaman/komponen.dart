@@ -202,33 +202,27 @@ class KartuHasil extends StatelessWidget {
       );
     }
 
-    final utama = hasil.first;
-    final info = utama.info;
-    final persen = '${(utama.skor * 100).toStringAsFixed(0)}%';
+    // Satu baris per kondisi (kelas): ambil skor tertinggi tiap kelas,
+    // hanya yang dikenal dan cukup yakin.
+    final daftar = <Deteksi>[];
+    final sudah = <String>{};
+    for (final d in hasil) {
+      if (d.info == null || d.skor < ambangYakin) continue;
+      if (!sudah.add(kunciKelas(d.nama))) continue;
+      daftar.add(d);
+    }
+    daftar.sort((a, b) => b.skor.compareTo(a.skor));
 
-    if (info == null) {
+    if (daftar.isEmpty) {
       return KartuPesan(
         'Tidak ada daun cabai yang terdeteksi. Pastikan yang difoto adalah daun atau buah cabai, dekat, dan cahayanya cukup.',
         warna: Colors.orange.shade700,
       );
     }
 
-    if (utama.skor < ambangYakin) {
-      return KartuPesan(
-        'Tidak ada daun cabai yang terdeteksi. Pastikan yang difoto adalah daun atau buah cabai, dekat, dan cahayanya cukup.',
-        warna: Colors.orange.shade700,
-      );
-    }
-
-    final warna = info.sehat ? p.hijau : p.merah;
-
-    // Kemungkinan lain, tanpa kelas yang sama dengan hasil utama
-    final lain = <String, double>{};
-    for (final d in hasil.skip(1)) {
-      if (d.nama == utama.nama || lain.containsKey(d.nama)) continue;
-      lain[d.nama] = d.skor;
-      if (lain.length == 3) break;
-    }
+    final utama = daftar.first;
+    final info = utama.info!;
+    final warnaUtama = info.sehat ? p.hijau : p.merah;
 
     return Container(
       width: double.infinity,
@@ -236,53 +230,31 @@ class KartuHasil extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.kartu,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: warna.withValues(alpha: 0.5), width: 1.4),
+        border: Border.all(color: warnaUtama.withValues(alpha: 0.5), width: 1.4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            info.nama,
-            style: TextStyle(
-              fontSize: ringkas ? 20 : 24,
-              fontWeight: FontWeight.w800,
-              color: warna,
-              letterSpacing: -0.4,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
-                    value: utama.skor.clamp(0.0, 1.0),
-                    minHeight: 8,
-                    color: warna,
-                    backgroundColor: warna.withValues(alpha: 0.18),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                '$persen yakin',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
+          // Satu blok nama + bar keyakinan untuk setiap kondisi
+          for (var i = 0; i < daftar.length; i++) ...[
+            if (i > 0) ...[
+              const SizedBox(height: 14),
+              Divider(height: 1, color: p.garis),
+              const SizedBox(height: 14),
             ],
-          ),
+            _BarKondisi(d: daftar[i], besar: i == 0 && !ringkas),
+          ],
           if (!ringkas) ...[
             const SizedBox(height: 16),
+            if (daftar.length > 1)
+              Text(
+                'Penjelasan di bawah untuk kondisi paling yakin: ${info.nama}.',
+                style: TextStyle(color: p.teksRedup, fontSize: 12),
+              ),
+            if (daftar.length > 1) const SizedBox(height: 10),
             _Baris('Ciri yang tampak', info.ciri),
             const SizedBox(height: 12),
             _Baris('Yang bisa dilakukan', info.saran),
-            if (lain.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Text(
-                'Terdeteksi juga: ${lain.entries.map((e) => '${kamusPenyakit[kunciKelas(e.key)]?.nama ?? e.key} (${(e.value * 100).toStringAsFixed(0)}%)').join(', ')}',
-                style: TextStyle(color: p.teksRedup, fontSize: 13),
-              ),
-            ],
             const SizedBox(height: 14),
             Text(
               'Hasil ini bantuan awal, bukan diagnosis pasti. Pastikan ke penyuluh pertanian sebelum mengambil tindakan.',
@@ -291,6 +263,57 @@ class KartuHasil extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+// Nama kondisi + bar keyakinan + persen
+class _BarKondisi extends StatelessWidget {
+  final Deteksi d;
+  final bool besar;
+  const _BarKondisi({required this.d, required this.besar});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palet;
+    final info = d.info!;
+    final warna = info.sehat ? p.hijau : p.merah;
+    final persen = '${(d.skor * 100).toStringAsFixed(0)}%';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          info.nama,
+          style: TextStyle(
+            fontSize: besar ? 24 : 18,
+            fontWeight: FontWeight.w800,
+            color: warna,
+            letterSpacing: -0.4,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: d.skor.clamp(0.0, 1.0),
+                  minHeight: 8,
+                  color: warna,
+                  backgroundColor: warna.withValues(alpha: 0.18),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              '$persen yakin',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -7,6 +7,7 @@ import '../data/riwayat.dart';
 import '../tema.dart';
 import 'dialog_lahan.dart';
 import 'komponen.dart';
+// >>> UBAH (1 dari 4): import lapisan_mask.dart dihapus
 
 class ModeFoto extends StatefulWidget {
   const ModeFoto({super.key});
@@ -27,6 +28,7 @@ class _ModeFotoState extends State<ModeFoto> {
   bool _tersimpan = false;
   String? _pesan;
   Uint8List? _gambar;
+  Uint8List? _anotasi; // >>> UBAH (2 dari 4): gambar hasil bawaan plugin
   HasilFoto? _hasil;
 
   @override
@@ -50,6 +52,7 @@ class _ModeFotoState extends State<ModeFoto> {
     }
   }
 
+  // >>> UBAH (3 dari 4): seluruh fungsi _periksa diganti
   Future<void> _periksa(ImageSource sumber) async {
     try {
       final file = await _picker.pickImage(source: sumber, maxWidth: 1280);
@@ -59,6 +62,7 @@ class _ModeFotoState extends State<ModeFoto> {
 
       setState(() {
         _gambar = bytes;
+        _anotasi = null;
         _hasil = null;
         _pesan = null;
         _tersimpan = false;
@@ -66,11 +70,13 @@ class _ModeFotoState extends State<ModeFoto> {
       });
 
       final out = await _yolo.predict(bytes, confidenceThreshold: ambangMinimal);
-      debugPrint('Hasil mentah: $out');
-
       if (!mounted) return;
+
+      final hasil = bacaHasilFoto(out);
+      final ann = out['annotatedImage'];
       setState(() {
-        _hasil = bacaHasilFoto(out);
+        _hasil = hasil;
+        _anotasi = ann is Uint8List ? ann : null;
         _sibuk = false;
       });
     } catch (e) {
@@ -85,7 +91,7 @@ class _ModeFotoState extends State<ModeFoto> {
   Future<void> _simpan() async {
     final hasil = _hasil;
     final foto = _gambar;
-        if (hasil == null ||
+    if (hasil == null ||
         foto == null ||
         hasil.deteksi.isEmpty ||
         hasil.deteksi.first.skor < ambangYakin) {
@@ -113,7 +119,6 @@ class _ModeFotoState extends State<ModeFoto> {
   @override
   Widget build(BuildContext context) {
     final p = context.palet;
-    final tampil = _hasil?.gambarAnotasi ?? _gambar;
     final aktif = _siap && !_sibuk;
     final gagal = !_siap && _pesan != null;
     final bisaSimpan = _hasil != null &&
@@ -124,10 +129,14 @@ class _ModeFotoState extends State<ModeFoto> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         BingkaiBidik(
-          sibuk: _sibuk,
-          teksSibuk: 'Memeriksa daun...',
-          isi: tampil != null
-              ? Image.memory(tampil, fit: BoxFit.contain)
+          // >>> UBAH (4 dari 4): tampilkan gambar bawaan plugin
+          isi: _gambar != null
+              ? Center(
+                  child: Image.memory(
+                    _anotasi ?? _gambar!,
+                    fit: BoxFit.contain,
+                  ),
+                )
               : const Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

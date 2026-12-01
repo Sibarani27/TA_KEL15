@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:ultralytics_yolo/ultralytics_yolo.dart';
 import 'penyakit.dart';
+import 'dart:ui' show Rect;
 
 const jalurModel = 'assets/models/model_cabai.tflite';
 
@@ -13,7 +14,9 @@ const ambangYakin = 0.5;
 class Deteksi {
   final String nama;
   final double skor;
-  const Deteksi(this.nama, this.skor);
+  final List<List<double>>? mask; // grid mask dari model (baris x kolom)
+  final Rect? kotakNorm; // kotak ternormalisasi 0..1
+  const Deteksi(this.nama, this.skor, {this.mask, this.kotakNorm});
 
   Penyakit? get info => kamusPenyakit[kunciKelas(nama)];
 }
@@ -34,8 +37,14 @@ HasilFoto bacaHasilFoto(Map<String, dynamic> out) {
 
   try {
     final r = YOLODetectionResults.fromMap(out);
-    daftar = [
-      for (final d in r.detections) Deteksi(d.className, d.confidence),
+        daftar = [
+      for (final d in r.detections)
+        Deteksi(
+          d.className,
+          d.confidence,
+          mask: d.mask,
+          kotakNorm: d.normalizedBox,
+        ),
     ];
     gambar = r.annotatedImage;
     ms = r.processingTimeMs;

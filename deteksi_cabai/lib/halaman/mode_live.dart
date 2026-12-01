@@ -17,10 +17,10 @@ class _ModeLiveState extends State<ModeLive> {
   final _kontrol = YOLOViewController();
   final _ms = ValueNotifier<double?>(null);
   final _fps = ValueNotifier<double?>(null);
-  final _stabil = ValueNotifier<Deteksi?>(null);
+  final _stabil = ValueNotifier<List<Deteksi>>([]);
 
-  // Hasil teratas dari beberapa frame terakhir, supaya tampilan tidak berkedip
-  final List<Deteksi?> _jendela = [];
+  // Hasil beberapa frame terakhir (satu daftar per frame), supaya tidak berkedip
+  final List<List<Deteksi>> _jendela = [];
   static const _ukuranJendela = 8;
   static const _minimalSama = 4;
 
@@ -34,9 +34,9 @@ class _ModeLiveState extends State<ModeLive> {
     // Jika tidak ada hasil baru beberapa saat, kosongkan tampilan
     _pengawas = Timer.periodic(const Duration(milliseconds: 600), (_) {
       final lama = DateTime.now().difference(_terakhirMasuk).inMilliseconds;
-      if (lama > 1500 && _stabil.value != null) {
+      if (lama > 1500 && _stabil.value.isNotEmpty) {
         _jendela.clear();
-        _stabil.value = null;
+        _stabil.value = [];
       }
     });
   }
@@ -54,19 +54,22 @@ class _ModeLiveState extends State<ModeLive> {
   void _onResult(List<YOLOResult> hasil) {
     _terakhirMasuk = DateTime.now();
 
-        // Hanya hasil yang cukup yakin dan kelasnya dikenal yang dihitung
+    // Hanya hasil yang cukup yakin dan kelasnya dikenal yang dihitung
     final layak = hasil.where(
       (r) =>
           r.confidence >= ambangMinimal &&
           kamusPenyakit[kunciKelas(r.className)] != null,
     );
 
-    Deteksi? atas;
-    if (layak.isNotEmpty) {
-      final t = layak.reduce((a, b) => a.confidence >= b.confidence ? a : b);
-      atas = Deteksi(t.className, t.confidence);
+    // Skor tertinggi tiap kelas pada frame ini
+    final perKelas = <String, Deteksi>{};
+    for (final r in layak) {
+      final lama = perKelas[r.className];
+      if (lama == null || r.confidence > lama.skor) {
+        perKelas[r.className] = Deteksi(r.className, r.confidence);
+      }
     }
-    _jendela.add(atas);
+    _jendela.add(perKelas.values.toList());
     if (_jendela.length > _ukuranJendela) _jendela.removeAt(0);
 
     // Perbarui tampilan paling cepat tiap 250 ms
@@ -76,24 +79,23 @@ class _ModeLiveState extends State<ModeLive> {
     _stabil.value = _hitungStabil();
   }
 
-  Deteksi? _hitungStabil() {
+  // Kelas dianggap stabil bila muncul di cukup banyak frame terakhir.
+  // Skor = rata-rata pada frame saat kelas itu muncul.
+  List<Deteksi> _hitungStabil() {
     final kumpulan = <String, List<double>>{};
-    for (final d in _jendela) {
-      if (d == null) continue;
-      kumpulan.putIfAbsent(d.nama, () => []).add(d.skor);
-    }
-    String? menang;
-    var terbanyak = 0;
-    for (final e in kumpulan.entries) {
-      if (e.value.length > terbanyak) {
-        terbanyak = e.value.length;
-        menang = e.key;
+    for (final frame in _jendela) {
+      for (final d in frame) {
+        kumpulan.putIfAbsent(d.nama, () => []).add(d.skor);
       }
     }
-    if (menang == null || terbanyak < _minimalSama) return null;
-    final skor = kumpulan[menang]!;
-    final rata = skor.reduce((a, b) => a + b) / skor.length;
-    return Deteksi(menang, rata);
+    final hasil = <Deteksi>[];
+    for (final e in kumpulan.entries) {
+      if (e.value.length < _minimalSama) continue;
+      final rata = e.value.reduce((a, b) => a + b) / e.value.length;
+      hasil.add(Deteksi(e.key, rata));
+    }
+    hasil.sort((a, b) => b.skor.compareTo(a.skor));
+    return hasil;
   }
 
   Widget _lencana(Widget isi) {
@@ -172,16 +174,16 @@ class _ModeLiveState extends State<ModeLive> {
           style: gayaSekunder(context),
         ),
         const SizedBox(height: 16),
-        ValueListenableBuilder<Deteksi?>(
+        ValueListenableBuilder<List<Deteksi>>(
           valueListenable: _stabil,
-          builder: (_, d, __) {
-            if (d == null) {
+          builder: (_, daftar, __) {
+            if (daftar.isEmpty) {
               return KartuPesan(
                 'Arahkan kamera ke daun atau buah cabai, lalu tahan beberapa detik.',
                 warna: p.teksRedup,
               );
             }
-            return KartuHasil(hasil: [d], ringkas: true);
+            return KartuHasil(hasil: daftar, ringkas: true);
           },
         ),
         const SizedBox(height: 10),
