@@ -1,83 +1,93 @@
 {
-  "draf": true,
-  "catatan": "DRAF: isi daftar ini hanya kerangka dan belum diverifikasi. Dosis dan aturan pakai mengikuti label produk dan arahan penyuluh pertanian. Gunakan hanya produk yang terdaftar resmi.",
+  "draf": false,
+  "catatan": "Informasi dari pihak dinas pertanian. Ikuti label produk dan arahan penyuluh.",
   "obat": [
     {
-      "nama": "Abamektin",
-      "jenis": "Insektisida",
-      "bahan_aktif": "Abamektin",
+      "nama": "Pencegahan antraknosa",
+      "jenis": "Pengendalian teknis",
       "merek": [],
-      "target": ["trips"],
+      "target": [
+        "antraknosa"
+      ],
       "dosis": null,
-      "catatan": "Menyasar hama trips. Ikuti dosis dan jeda aplikasi pada label produk.",
-      "verifikasi": false,
-      "sumber": null
+      "catatan": "Penyakit ini bisa terbawa dari benih atau biji cabai. Pilih benih yang sehat dan bebas patogen. Musnahkan tanaman yang terserang.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
     },
     {
-      "nama": "Spinosad",
-      "jenis": "Insektisida",
-      "bahan_aktif": "Spinosad",
-      "merek": [],
-      "target": ["trips"],
-      "dosis": null,
-      "catatan": "Menyasar hama trips. Ikuti dosis dan jeda aplikasi pada label produk.",
-      "verifikasi": false,
-      "sumber": null
-    },
-    {
-      "nama": "Imidakloprid",
-      "jenis": "Insektisida",
-      "bahan_aktif": "Imidakloprid",
-      "merek": [],
-      "target": ["virus_kuning", "virus_keriting"],
-      "dosis": null,
-      "catatan": "Menyasar serangga pembawa virus (misalnya kutu kebul), bukan virusnya. Virus tidak bisa diobati, dan tanaman yang terserang berat biasanya dicabut agar tidak menular.",
-      "verifikasi": false,
-      "sumber": null
-    },
-    {
-      "nama": "Mankozeb",
+      "nama": "Fungisida untuk antraknosa",
       "jenis": "Fungisida",
-      "bahan_aktif": "Mankozeb",
+      "bahan_aktif": "Klorotalonil, difenokonazol, azoksistrobin, mankozeb",
       "merek": [],
-      "target": ["antraknosa"],
+      "target": [
+        "antraknosa"
+      ],
       "dosis": null,
-      "catatan": "Untuk pencegahan dan pengendalian jamur penyebab antraknosa. Ikuti dosis dan jeda panen pada label produk.",
-      "verifikasi": false,
-      "sumber": null
+      "catatan": "Penyemprotan fungisida dilakukan untuk mengendalikan antraknosa. Ikuti label produk.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
     },
     {
-      "nama": "Azoksistrobin",
-      "jenis": "Fungisida",
-      "bahan_aktif": "Azoksistrobin",
+      "nama": "Trichoderma untuk layu Fusarium",
+      "jenis": "Agen hayati",
+      "bahan_aktif": "Jamur Trichoderma",
       "merek": [],
-      "target": ["antraknosa"],
+      "target": [
+        "layu_fusarium"
+      ],
       "dosis": null,
-      "catatan": "Untuk pengendalian jamur penyebab antraknosa. Ikuti dosis dan jeda panen pada label produk.",
-      "verifikasi": false,
-      "sumber": null
+      "catatan": "Pengendalian layu harus diamati lebih spesifik agar penanganannya tepat. Berikan jamur Trichoderma sebelum pemasangan mulsa plastik untuk menekan perkembangan penyakit sejak dini. Layu Fusarium umumnya tertular dari tanah.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
     },
     {
-      "nama": "Trichoderma",
-      "jenis": "Agens hayati",
-      "bahan_aktif": null,
+      "nama": "Pengendalian teknis trips",
+      "jenis": "Pengendalian teknis",
       "merek": [],
-      "target": ["layu_fusarium"],
+      "target": [
+        "trips"
+      ],
       "dosis": null,
-      "catatan": "Membantu menekan jamur tular tanah, biasanya dicampur ke media tanam sebelum tanam. Tidak menyembuhkan tanaman yang sudah layu.",
-      "verifikasi": false,
-      "sumber": null
+      "catatan": "Manfaatkan predator alami seperti kumbang dan kepik. Pakai mulsa, jaga kebersihan kebun, dan lakukan rotasi tanaman.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
     },
     {
-      "nama": "Rotasi tanaman dan drainase",
-      "jenis": "Budidaya",
-      "bahan_aktif": null,
+      "nama": "Insektisida untuk trips",
+      "jenis": "Insektisida",
+      "bahan_aktif": "Fipronil, abamektin",
       "merek": [],
-      "target": ["layu_fusarium"],
+      "target": [
+        "trips"
+      ],
       "dosis": null,
-      "catatan": "Hindari genangan air dan jangan menanam cabai terus-menerus di lahan yang sama. Cabut dan jauhkan tanaman yang terserang.",
-      "verifikasi": false,
-      "sumber": null
+      "catatan": "Penyemprotan dilakukan bila serangan meluas, pada sore hari. Ikuti label produk.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
+    },
+    {
+      "nama": "Pengendalian virus kuning",
+      "jenis": "Pengendalian teknis",
+      "merek": [],
+      "target": [
+        "virus_kuning"
+      ],
+      "dosis": null,
+      "catatan": "Penyakit akibat virus tidak mempan disemprot racun kimia. Lakukan pengendalian sejak dini: pilih benih unggul yang tahan virus dan basmi hama vektor seperti kutu. Tingkatkan daya tahan tanaman dengan pemupukan intensif, misalnya pupuk organik cair dengan hara makro dan mikro lengkap.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
+    },
+    {
+      "nama": "Pengendalian virus keriting",
+      "jenis": "Pengendalian teknis",
+      "merek": [],
+      "target": [
+        "virus_keriting"
+      ],
+      "dosis": null,
+      "catatan": "Virus menular lewat aktivitas serangga. Penyemprotan kimia bertujuan menghilangkan serangga, bukan penyakitnya. Musnahkan tanaman yang sudah parah terserang, pilih benih tahan virus, dan lakukan pemupukan yang baik dan tepat.",
+      "verifikasi": true,
+      "sumber": "Dinas Pertanian"
     }
   ]
 }

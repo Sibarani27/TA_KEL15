@@ -16,84 +16,160 @@ class _HalamanCameraState extends State<HalamanCamera> {
 
   @override
   Widget build(BuildContext context) {
-    final atas = MediaQuery.of(context).padding.top;
+    final p = context.palet;
+    final gelap = Theme.of(context).brightness == Brightness.dark;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.fromLTRB(20, atas + 16, 20, 20),
-            decoration: BoxDecoration(
-              gradient: gradienUngu(context),
-              borderRadius:
-                  const BorderRadius.vertical(bottom: Radius.circular(28)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Pindai daun',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                const Text(
-                  'Foto satu daun yang terlihat jelas, atau arahkan kamera langsung.',
-                  style: TextStyle(color: Color(0xFFEFE8FF), fontSize: 13),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    style: ButtonStyle(
-                      backgroundColor: WidgetStateProperty.resolveWith(
-                        (s) => s.contains(WidgetState.selected)
-                            ? Colors.white
-                            : Colors.white.withValues(alpha: 0.18),
-                      ),
-                      foregroundColor: WidgetStateProperty.resolveWith(
-                        (s) => s.contains(WidgetState.selected)
-                            ? Warna.unguTua
-                            : Colors.white,
-                      ),
-                      side: const WidgetStatePropertyAll(BorderSide.none),
+      value: (gelap ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // Judul: logo kotak di kiri, judul di tengah
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              child: Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      gradient: gradienUngu(context),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    segments: const [
-                      ButtonSegment(
-                        value: false,
-                        icon: Icon(Icons.photo_camera_outlined),
-                        label: Text('Foto'),
-                      ),
-                      ButtonSegment(
-                        value: true,
-                        icon: Icon(Icons.videocam_outlined),
-                        label: Text('Live'),
-                      ),
-                    ],
-                    selected: {_live},
-                    onSelectionChanged: (s) => setState(() => _live = s.first),
+                    child: Icon(
+                      Icons.eco_outlined,
+                      color: gelap ? Colors.white : Warna.lime,
+                      size: 24,
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          'Deteksi',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                            color: p.teks,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Arahkan ke satu daun',
+                          style: TextStyle(fontSize: 11.5, color: p.teksRedup),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 46),
+                ],
+              ),
+            ),
+
+            // Pilihan Foto / Live berbentuk pil
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: p.kartu,
+                  borderRadius: BorderRadius.circular(999),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    _Pilihan(
+                      label: 'Foto',
+                      ikon: Icons.photo_camera_outlined,
+                      aktif: !_live,
+                      saatDitekan: () => setState(() => _live = false),
+                    ),
+                    _Pilihan(
+                      label: 'Live',
+                      ikon: Icons.videocam_outlined,
+                      aktif: _live,
+                      saatDitekan: () => setState(() => _live = true),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+                // Hanya satu mode yang dibangun, supaya model dan kamera
+                // tidak berjalan bersamaan.
+                child: _live ? const ModeLive() : const ModeFoto(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Pilihan extends StatelessWidget {
+  final String label;
+  final IconData ikon;
+  final bool aktif;
+  final VoidCallback saatDitekan;
+  const _Pilihan({
+    required this.label,
+    required this.ikon,
+    required this.aktif,
+    required this.saatDitekan,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palet;
+    final gelap = Theme.of(context).brightness == Brightness.dark;
+    final warnaAktif = gelap ? Colors.black : Colors.white;
+    final warna = aktif ? warnaAktif : p.teksRedup;
+
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: aktif,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: saatDitekan,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 40,
+            decoration: BoxDecoration(
+              color: aktif ? p.aksen : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(ikon, size: 18, color: warna),
+                const SizedBox(width: 7),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: aktif ? FontWeight.w700 : FontWeight.w600,
+                    color: warna,
                   ),
                 ),
               ],
             ),
           ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-              // Hanya satu mode yang dibangun, supaya model dan kamera
-              // tidak berjalan bersamaan.
-              child: _live ? const ModeLive() : const ModeFoto(),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

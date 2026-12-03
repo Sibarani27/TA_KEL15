@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../data/ekspor_pdf.dart';
 import '../data/riwayat.dart';
+import '../bahasa.dart';
 import '../tema.dart';
 
 class HalamanRiwayat extends StatelessWidget {
@@ -42,7 +43,9 @@ class _Kepala extends StatelessWidget {
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('PDF gagal dibuat: $e')),
+        SnackBar(
+          content: Text(t('PDF gagal dibuat: $e', 'Failed to create PDF: $e')),
+        ),
       );
     }
   }
@@ -58,8 +61,8 @@ class _Kepala extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Riwayat',
+                Text(
+                  t('Riwayat', 'History'),
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
@@ -69,17 +72,34 @@ class _Kepala extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   jumlah == 0
-                      ? 'Belum ada pemeriksaan'
-                      : '$jumlah pemeriksaan tersimpan di HP',
+                      ? t('Belum ada pemeriksaan', 'No scans yet')
+                      : t('$jumlah pemeriksaan tersimpan di HP',
+                          '$jumlah scans saved on this phone'),
                   style: TextStyle(color: p.teksRedup, fontSize: 13),
                 ),
               ],
             ),
           ),
-          IconButton(
-            tooltip: 'Ekspor PDF',
-            onPressed: jumlah == 0 ? null : () => _ekspor(context),
-            icon: const Icon(Icons.picture_as_pdf_outlined),
+          Tooltip(
+            message: t('Ekspor PDF', 'Export PDF'),
+            child: Material(
+              color: p.kartu,
+              elevation: 1.5,
+              shadowColor: Colors.black.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(16),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: jumlah == 0 ? null : () => _ekspor(context),
+                child: SizedBox(
+                  width: 46,
+                  height: 46,
+                  child: Icon(
+                    Icons.picture_as_pdf_outlined,
+                    color: jumlah == 0 ? p.teksRedup : p.teks,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -99,13 +119,16 @@ class _Kosong extends StatelessWidget {
         children: [
           Icon(Icons.history, size: 56, color: p.aksen),
           const SizedBox(height: 16),
-          const Text(
-            'Belum ada riwayat',
+          Text(
+            t('Belum ada riwayat', 'No history yet'),
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           Text(
-            'Ambil foto di tab Camera, lalu tekan "Simpan ke riwayat". Hasilnya muncul di sini.',
+            t(
+              'Ambil foto di tab Camera, lalu tekan "Simpan ke riwayat". Hasilnya muncul di sini.',
+              'Take a photo in the Camera tab, then tap "Save to history". Results appear here.',
+            ),
             textAlign: TextAlign.center,
             style: TextStyle(color: p.teksRedup, height: 1.4),
           ),
@@ -128,7 +151,7 @@ class _Foto extends StatelessWidget {
           child: Icon(Icons.eco_outlined, color: p.teksRedup),
         );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       child: SizedBox(
         width: ukuran,
         height: ukuran,
@@ -157,24 +180,22 @@ class _ItemRiwayat extends StatelessWidget {
 
     return Material(
       color: p.kartu,
-      borderRadius: BorderRadius.circular(16),
+      elevation: 1.5,
+      shadowColor: Colors.black.withValues(alpha: 0.2),
+      borderRadius: BorderRadius.circular(22),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(22),
         onTap: () => showModalBottomSheet(
           context: context,
           isScrollControlled: true,
           useSafeArea: true,
           builder: (_) => _Detail(data: data),
         ),
-        child: Container(
+        child: Padding(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: p.garis),
-          ),
           child: Row(
             children: [
-              _Foto(path: data.fotoPath, ukuran: 64),
+              _Foto(path: data.fotoPath, ukuran: 60),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -194,7 +215,9 @@ class _ItemRiwayat extends StatelessWidget {
                       style: TextStyle(color: p.teksRedup, fontSize: 12),
                     ),
                     Text(
-                      data.lahan.isEmpty ? 'Tanpa nama lahan' : data.lahan,
+                      data.lahan.isEmpty
+                          ? t('Tanpa nama lahan', 'No field name')
+                          : data.lahan,
                       style: TextStyle(color: p.teksRedup, fontSize: 12),
                     ),
                   ],
@@ -202,10 +225,10 @@ class _ItemRiwayat extends StatelessWidget {
               ),
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: warna.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   '${(data.skor * 100).toStringAsFixed(0)}%',
@@ -232,18 +255,21 @@ class _Detail extends StatelessWidget {
     final ya = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Hapus pemeriksaan ini?'),
-        content: const Text(
-          'Foto dan catatannya dihapus dari HP dan tidak bisa dikembalikan.',
+        title: Text(t('Hapus pemeriksaan ini?', 'Delete this scan?')),
+        content: Text(
+          t(
+            'Foto dan catatannya dihapus dari HP dan tidak bisa dikembalikan.',
+            'The photo and notes are deleted from this phone and cannot be restored.',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
+            child: Text(t('Batal', 'Cancel')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Hapus'),
+            child: Text(t('Hapus', 'Delete')),
           ),
         ],
       ),
@@ -266,11 +292,11 @@ class _Detail extends StatelessWidget {
         children: [
           if (data.fotoPath != null)
             ClipRRect(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(22),
               child: Container(
                 height: 260,
                 width: double.infinity,
-                color: const Color(0xFF1E1635),
+                color: Warna.tintaGelap,
                 child: Image.file(
                   File(data.fotoPath!),
                   fit: BoxFit.contain,
@@ -292,30 +318,32 @@ class _Detail extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '${(data.skor * 100).toStringAsFixed(0)}% yakin',
+            t('${(data.skor * 100).toStringAsFixed(0)}% yakin',
+              '${(data.skor * 100).toStringAsFixed(0)}% confident'),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Text(
             '${formatWaktu(data.waktu)}'
-            '${data.lahan.isEmpty ? '' : '\nLahan: ${data.lahan}'}',
+            '${data.lahan.isEmpty ? '' : '\n${t('Lahan', 'Field')}: ${data.lahan}'}',
             style: TextStyle(color: p.teksRedup, height: 1.4),
           ),
           if (info != null) ...[
             const SizedBox(height: 16),
-            const Text('Ciri yang tampak',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(t('Ciri yang tampak', 'Visible signs'),
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 3),
             Text(info.ciri, style: const TextStyle(height: 1.4)),
             const SizedBox(height: 12),
-            const Text('Yang bisa dilakukan',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(t('Yang bisa dilakukan', 'What you can do'),
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 3),
             Text(info.saran, style: const TextStyle(height: 1.4)),
           ],
           const SizedBox(height: 12),
           Text(
-            'Hasil ini bantuan awal, bukan diagnosis pasti.',
+            t('Hasil ini bantuan awal, bukan diagnosis pasti.',
+              'This result is first-step guidance, not a definitive diagnosis.'),
             style: TextStyle(color: p.teksRedup, fontSize: 12),
           ),
           const SizedBox(height: 20),
@@ -324,7 +352,7 @@ class _Detail extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () => _hapus(context),
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Hapus pemeriksaan ini'),
+              label: Text(t('Hapus pemeriksaan ini', 'Delete this scan')),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(50),
                 foregroundColor: p.merah,

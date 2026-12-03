@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Warna {
-  static const ungu = Color(0xFF6B46D9);
-  static const unguTua = Color(0xFF4B2FB0);
-  static const unguGelap = Color(0xFF1E1635);
-  static const unguMuda = Color(0xFFE4DAFF);
+  // Palet baru: ivory, hitam hangat, aksen lime
+  static const tinta = Color(0xFF1F1D1A);
+  static const tintaTua = Color(0xFF2B2824);
+  static const tintaGelap = Color(0xFF1B1915);
+  static const lime = Color(0xFFD6F58A);
+  static const limeMuda = Color(0xFFE7F5BF);
 
   // Nama lama dipertahankan supaya file lain tidak perlu diubah.
-  static const prussian = ungu;
-  static const emas = unguMuda;
+  static const ungu = tinta;
+  static const unguTua = tintaTua;
+  static const unguGelap = tintaGelap;
+  static const unguMuda = limeMuda;
+  static const prussian = tinta;
+  static const emas = lime;
 }
 
 @immutable
@@ -37,25 +43,25 @@ class Palet extends ThemeExtension<Palet> {
   });
 
   static const gelap = Palet(
-    latar: Color(0xFF120D24),
-    kartu: Color(0xFF1D1638),
-    garis: Color(0xFF2E2552),
-    teks: Color(0xFFF1EBFF),
-    teksRedup: Color(0xFFA89FC8),
-    aksen: Color(0xFFB7A1FF),
-    aksenMuda: Color(0xFF2A2150),
+    latar: Color(0xFF141310),
+    kartu: Color(0xFF1F1E1A),
+    garis: Color(0xFF33312B),
+    teks: Color(0xFFF4F1E8),
+    teksRedup: Color(0xFFA5A094),
+    aksen: Color(0xFFD6F58A),
+    aksenMuda: Color(0xFF2B3320),
     hijau: Color(0xFF34D399),
     merah: Color(0xFFF87171),
   );
 
   static const terang = Palet(
-    latar: Color(0xFFF7F3FF),
+    latar: Color(0xFFF6F3EA),
     kartu: Color(0xFFFFFFFF),
-    garis: Color(0xFFE7DFFA),
-    teks: Color(0xFF231B3D),
-    teksRedup: Color(0xFF5F5780),
-    aksen: Color(0xFF6B46D9),
-    aksenMuda: Color(0xFFEFE8FF),
+    garis: Color(0xFFE4DFD2),
+    teks: Color(0xFF1C1A17),
+    teksRedup: Color(0xFF6B665B),
+    aksen: Color(0xFF1F1D1A),
+    aksenMuda: Color(0xFFE7F5BF),
     hijau: Color(0xFF15803D),
     merah: Color(0xFFB42318),
   );
@@ -106,15 +112,15 @@ extension PaletKonteks on BuildContext {
   Palet get palet => Theme.of(this).extension<Palet>()!;
 }
 
-// Gradasi ungu untuk header Home dan Camera
+// Gradasi gelap hangat (nama lama dipertahankan)
 LinearGradient gradienUngu(BuildContext c) {
   final gelap = Theme.of(c).brightness == Brightness.dark;
   return LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: gelap
-        ? const [Color(0xFF4B2FB0), Color(0xFF2A1D5E)]
-        : const [Color(0xFF7C5CE6), Color(0xFF5B3BC4)],
+        ? const [Color(0xFF2B2A24), Color(0xFF1B1A16)]
+        : const [Color(0xFF3A3732), Color(0xFF1F1D1A)],
   );
 }
 
@@ -122,9 +128,13 @@ ThemeData buatTema(Brightness b) {
   final gelap = b == Brightness.dark;
   final p = gelap ? Palet.gelap : Palet.terang;
   final skema = ColorScheme.fromSeed(
-    seedColor: Warna.ungu,
+    seedColor: Warna.lime,
     brightness: b,
-  ).copyWith(primary: p.aksen, surface: p.kartu);
+  ).copyWith(
+    primary: p.aksen,
+    onPrimary: gelap ? Colors.black : Colors.white,
+    surface: p.kartu,
+  );
   final dasar = ThemeData(brightness: b).textTheme;
 
   return ThemeData(
@@ -154,7 +164,7 @@ ThemeData buatTema(Brightness b) {
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? p.aksen : p.aksenMuda,
+          (s) => s.contains(WidgetState.selected) ? p.aksen : p.kartu,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected)

@@ -1,0 +1,243 @@
+{
+  "sumber": "Dinas Pertanian",
+  "umum": [
+    {
+      "id": "Cabut tanaman liar di sekitar tanaman.",
+      "en": "Remove weeds around the plants."
+    },
+    {
+      "id": "Pasang likat kuning (perangkap serangga) di lahan.",
+      "en": "Place yellow sticky traps (insect traps) in the field."
+    },
+    {
+      "id": "Potong bagian tanaman yang terkena penyakit.",
+      "en": "Cut off the diseased parts of the plant."
+    },
+    {
+      "id": "Bersihkan atau bakar sisa tanaman di lahan agar lalat buah menjauh.",
+      "en": "Clear or burn crop residue in the field to keep fruit flies away.",
+      "verifikasi": true
+    }
+  ],
+  "penyakit": {
+    "antraknosa": {
+      "ringkas": {
+        "id": "Jamur pada buah dan daun",
+        "en": "Fungus on fruit and leaves"
+      },
+      "obat": [
+        {
+          "id": "Fungisida dengan bahan aktif klorotalonil, difenokonazol, azoksistrobin, atau mankozeb.",
+          "en": "Fungicide with the active ingredient chlorothalonil, difenoconazole, azoxystrobin, or mancozeb."
+        },
+        {
+          "id": "Contoh dari dinas: Daconil, dosis 2 gram per liter air.",
+          "en": "Example from the agriculture office: Daconil, 2 grams per liter of water."
+        }
+      ],
+      "aturan": [
+        {
+          "id": "Campurkan dengan perekat dan penembus agar lebih efektif: obat langsung masuk ke jaringan tanaman dan tidak mudah tercuci hujan.",
+          "en": "Mix with a sticker and a penetrant to make it more effective: the product enters the plant tissue directly and is not easily washed off by rain."
+        },
+        {
+          "id": "Ikuti label produk dan arahan penyuluh.",
+          "en": "Follow the product label and extension officer advice."
+        }
+      ],
+      "sanitasi": [
+        {
+          "id": "Kumpulkan buah yang terkena antraknosa di satu tempat, misalnya kantong plastik, lalu kubur. Jika dibiarkan di lahan, penyakit mudah menyebar ke buah lain.",
+          "en": "Collect fruit with anthracnose in one place, such as a plastic bag, then bury it. If left in the field, the disease spreads easily to other fruit."
+        },
+        {
+          "id": "Musnahkan tanaman yang terserang.",
+          "en": "Destroy infected plants."
+        }
+      ],
+      "pencegahan": [
+        {
+          "id": "Penyakit ini bisa terbawa dari benih. Pilih benih yang sehat dan bebas patogen.",
+          "en": "This disease can be carried by seed. Choose healthy, pathogen-free seed."
+        }
+      ],
+      "penanganan": [
+        {
+          "id": "Gejala awal: penyemprotan bisa cukup sekali seminggu dengan takaran sesuai label.",
+          "en": "Early symptoms: spraying once a week may be enough, using the dose on the product label."
+        },
+        {
+          "id": "Serangan sudah parah: penyemprotan bisa ditingkatkan menjadi dua kali seminggu. Tetap ikuti takaran pada label dan tanyakan ke penyuluh.",
+          "en": "Severe infestation: spraying can be increased to twice a week. Still follow the dose on the label and ask an extension officer."
+        }
+      ]
+    },
+    "layu_fusarium": {
+      "ringkas": {
+        "id": "Layu dari akar dan batang",
+        "en": "Wilt from roots and stem"
+      },
+      "obat": [
+        {
+          "id": "Agen hayati: jamur Trichoderma.",
+          "en": "Biological agent: Trichoderma fungus."
+        },
+        {
+          "id": "Takaran: ikuti label produk dan arahan penyuluh.",
+          "en": "Dose: follow the product label and extension officer advice."
+        }
+      ],
+      "aturan": [
+        {
+          "id": "Berikan Trichoderma sebelum memasang mulsa plastik untuk menekan penyakit sejak dini.",
+          "en": "Apply Trichoderma before laying plastic mulch to suppress the disease early."
+        },
+        {
+          "id": "Layu Fusarium umumnya tertular dari tanah. Pengendaliannya perlu diamati lebih spesifik agar penanganannya tepat.",
+          "en": "Fusarium wilt usually spreads from the soil. Control needs closer observation so that the treatment is right."
+        }
+      ],
+      "sanitasi": [
+        {
+          "id": "Jika tanaman terserang layu Fusarium, sebaiknya langsung dicabut, dipindahkan dari lahan, lalu dibakar atau dikubur agar tanaman lain tidak tertular.",
+          "en": "If a plant has Fusarium wilt, uproot it right away, move it out of the field, then burn or bury it so other plants are not infected."
+        }
+      ],
+      "pencegahan": [
+        {
+          "id": "Berikan Trichoderma sebelum pemasangan mulsa plastik.",
+          "en": "Apply Trichoderma before laying plastic mulch."
+        }
+      ],
+      "penanganan": [
+        {
+          "id": "Tanaman yang sudah terserang layu Fusarium sebaiknya langsung dicabut.",
+          "en": "A plant already infected with Fusarium wilt should be uprooted right away."
+        }
+      ]
+    },
+    "trips": {
+      "ringkas": {
+        "id": "Hama pengisap pucuk",
+        "en": "Shoot-sucking pest"
+      },
+      "obat": [
+        {
+          "id": "Insektisida dengan bahan aktif fipronil atau abamektin.",
+          "en": "Insecticide with the active ingredient fipronil or abamectin."
+        },
+        {
+          "id": "Contoh dari dinas: \"racun agus\", dosis 1 ml per liter air.",
+          "en": "Example from the agriculture office: \"racun agus\", 1 ml per liter of water.",
+          "verifikasi": true
+        }
+      ],
+      "aturan": [
+        {
+          "id": "Campur dengan air sesuai takaran, lalu semprot pada sore hari bila serangan meluas.",
+          "en": "Mix with water at the stated dose, then spray in the late afternoon if the infestation spreads."
+        },
+        {
+          "id": "Ikuti label produk dan arahan penyuluh.",
+          "en": "Follow the product label and extension officer advice."
+        }
+      ],
+      "sanitasi": [
+        {
+          "id": "Jaga kebersihan kebun.",
+          "en": "Keep the garden clean."
+        }
+      ],
+      "pencegahan": [
+        {
+          "id": "Manfaatkan predator alami seperti kumbang dan kepik.",
+          "en": "Make use of natural predators such as beetles and ladybugs."
+        },
+        {
+          "id": "Pakai mulsa dan lakukan rotasi tanaman.",
+          "en": "Use mulch and rotate crops."
+        }
+      ],
+      "penanganan": [
+        {
+          "id": "Gejala awal: penyemprotan bisa cukup sekali seminggu dengan takaran sesuai label.",
+          "en": "Early symptoms: spraying once a week may be enough, using the dose on the product label."
+        },
+        {
+          "id": "Serangan sudah parah: penyemprotan bisa ditingkatkan menjadi dua kali seminggu. Tetap ikuti takaran pada label dan tanyakan ke penyuluh.",
+          "en": "Severe infestation: spraying can be increased to twice a week. Still follow the dose on the label and ask an extension officer."
+        }
+      ]
+    },
+    "virus_kuning": {
+      "ringkas": {
+        "id": "Virus, daun menguning",
+        "en": "Virus, yellowing leaves"
+      },
+      "obat": [
+        {
+          "id": "Penyakit akibat virus tidak bisa disembuhkan dengan racun kimia.",
+          "en": "Virus diseases cannot be cured with chemical sprays."
+        },
+        {
+          "id": "Penyemprotan ditujukan untuk membasmi hama vektor seperti kutu.",
+          "en": "Spraying is meant to kill vector pests such as aphids and whiteflies."
+        },
+        {
+          "id": "Pupuk organik cair dengan hara makro dan mikro lengkap untuk meningkatkan daya tahan tanaman.",
+          "en": "Liquid organic fertilizer with complete macro and micro nutrients to raise the plant's resistance."
+        }
+      ],
+      "pencegahan": [
+        {
+          "id": "Lakukan pengendalian sejak dini.",
+          "en": "Start control early."
+        },
+        {
+          "id": "Pilih benih unggul yang tahan virus.",
+          "en": "Choose superior seed that is resistant to virus."
+        },
+        {
+          "id": "Basmi hama vektor seperti kutu.",
+          "en": "Eliminate vector pests such as aphids and whiteflies."
+        },
+        {
+          "id": "Tingkatkan daya tahan tanaman dengan pemupukan intensif.",
+          "en": "Raise plant resistance with intensive fertilizing."
+        }
+      ]
+    },
+    "virus_keriting": {
+      "ringkas": {
+        "id": "Virus, daun mengeriting",
+        "en": "Virus, curling leaves"
+      },
+      "obat": [
+        {
+          "id": "Virus menular lewat aktivitas serangga.",
+          "en": "The virus spreads through insect activity."
+        },
+        {
+          "id": "Penyemprotan kimia bertujuan menghilangkan serangga penular, bukan menyembuhkan penyakitnya.",
+          "en": "Chemical spraying is meant to remove the insects that carry the virus, not to cure the disease."
+        }
+      ],
+      "sanitasi": [
+        {
+          "id": "Musnahkan tanaman yang sudah parah terserang.",
+          "en": "Destroy plants that are severely infected."
+        }
+      ],
+      "pencegahan": [
+        {
+          "id": "Pilih benih yang tahan virus.",
+          "en": "Choose virus-resistant seed."
+        },
+        {
+          "id": "Lakukan pemupukan yang baik dan tepat.",
+          "en": "Fertilize well and correctly."
+        }
+      ]
+    }
+  }
+}
