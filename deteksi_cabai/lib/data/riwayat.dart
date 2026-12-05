@@ -4,18 +4,24 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
+import '../bahasa.dart';
 import 'model_cabai.dart';
 import 'penyakit.dart';
 
-const _bulan = [
+const _bulanId = [
   'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
   'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+];
+const _bulanEn = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
 String formatWaktu(DateTime w) {
   final jam = w.hour.toString().padLeft(2, '0');
   final mnt = w.minute.toString().padLeft(2, '0');
-  return '${w.day} ${_bulan[w.month - 1]} ${w.year}, $jam:$mnt';
+  final bulan = (kontrolBahasa.inggris ? _bulanEn : _bulanId)[w.month - 1];
+  return '${w.day} $bulan ${w.year}, $jam:$mnt';
 }
 
 class Pemeriksaan {
@@ -104,6 +110,14 @@ class RepoRiwayat extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Nama folder yang aman dari nama kelas, contoh: 'antraknosa'
+  String _namaFolder(String kelas) {
+    final bersih = kunciKelas(kelas)
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9_]'), '_');
+    return bersih.isEmpty ? 'lainnya' : bersih;
+  }
+
   Future<bool> simpan({
     required Deteksi hasil,
     required Uint8List foto,
@@ -114,7 +128,9 @@ class RepoRiwayat extends ChangeNotifier {
     if (db == null) return false;
     try {
       final dok = await getApplicationDocumentsDirectory();
-      final folder = Directory('${dok.path}/riwayat');
+
+      // Foto dipilah per kelas: dataset/antraknosa/, dataset/trips/, dst.
+      final folder = Directory('${dok.path}/dataset/${_namaFolder(hasil.nama)}');
       if (!await folder.exists()) await folder.create(recursive: true);
 
       final waktu = DateTime.now();
